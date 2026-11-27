@@ -11,5 +11,5 @@ router.register(r'complaint', ResoursesDetailView, basename='complaint'),
 
 urlpatterns = [
     path('', include(router.urls)),
-    path('list/', MenuListView.as_view(), name='list'),
+    path('list/', CourseListView.as_view(), name='list'),
 ]
