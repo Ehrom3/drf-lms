@@ -8,10 +8,11 @@ class CoursesSerializers(serializers.ModelSerializer):
 
 class CategorySerializers(serializers.ModelSerializer):
     class Meta:
-        model = Courses
+        model = Category
         fields = '__all__'
         
 class ResoursesSerializers(serializers.ModelSerializer):
     class Meta:
-        model = Courses
+        model = Resourses
         fields = '__all__'
+        

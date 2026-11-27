@@ -22,3 +22,5 @@ class ResoursesDetailView(ModelViewSet):
     queryset = Resourses.objects.get()
     serializer_class = ResoursesSerializers
     
+    
+    

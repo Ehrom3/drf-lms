@@ -1,14 +1,14 @@
 from rest_framework import serializers
-from django.contrib.auth.models import User
+from .models import CustomUser
 
 class RegisterSerializers(serializers.ModelSerializer):
-    email = serializers.CharField(write_only = True)
+    email = serializers.CharField()
     password = serializers.CharField(write_only = True)
     password2 = serializers.CharField(write_only = True)
     
     class Meta:
-        model = User
-        fields = ['username', 'email' ,'password', 'password2']
+        model = CustomUser
+        fields = ['username', 'email' ,'balance','password', 'password2']
         
     def validate(self, attrs):
         if attrs ['password'] != attrs['password2']:
@@ -17,7 +17,8 @@ class RegisterSerializers(serializers.ModelSerializer):
 
     def create(self, validated_data):
         validated_data.pop('password2')
-        user = User.objects.create_user(**validated_data)
+        validated_data['balance'] = 100
+        user = CustomUser.objects.create_user(**validated_data)
         return user
     
 class LoginSerializers(serializers.ModelSerializer):

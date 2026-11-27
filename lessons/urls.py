@@ -4,9 +4,9 @@ from .views import *
 
 router = DefaultRouter()
 
-router.register(r'mess', CourseDetailView, basename='course'),
-router.register(r'menu', CategoryDetailView, basename='menu'),
-router.register(r'complaint', ResoursesDetailView, basename='complaint'),
+router.register(r'course', CourseDetailView, basename='course'),
+router.register(r'category', CategoryDetailView, basename='category'),
+router.register(r'resourse', ResoursesDetailView, basename='resourse'),
 
 
 urlpatterns = [

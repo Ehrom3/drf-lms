@@ -33,5 +33,17 @@ class Courses(models.Model):
     def __str__(self):
         return self.title
 
+class LessonAccept(models.Model):
+    STATUS = [
+        ('PENDING','Ожидает ответа')
+        ('REJECTED','Отказано')
+        ('ACCEPTED','Успешно')
+        ('NOT_ALLOWED','Временно не доступно')
+    ]
+    user_id = models.ForeignKey(User, on_delete=models.CASCADE)
+    courses = models.ForeignKey(Courses, on_delete=models.CASCADE)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=123, choices=STATUS, default='PENDING')
     
     
