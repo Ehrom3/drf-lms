@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Category, Courses, Resourses
+
+admin.site.register(Category)
+admin.site.register(Courses)
+admin.site.register(Resourses)
